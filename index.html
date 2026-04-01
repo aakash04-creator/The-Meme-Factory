@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Meme Factory — Browse & Create Viral Memes</title>
+  <meta name="description" content="Discover, search, and create memes from the most popular templates. Browse hundreds of viral templates and make your own with the Meme Creator." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🏭</span>
+        <span class="logo-text">Meme <span class="logo-accent">Factory</span></span>
+      </div>
+
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Search meme templates…"
+          aria-label="Search meme templates"
+          autocomplete="off"
+        />
+        <button class="clear-search" id="clearSearch" aria-label="Clear search" title="Clear">✕</button>
+      </div>
+
+      <div class="header-actions">
+        <button class="btn-creator" id="openCreator">
+          <span>✏️</span> Meme Creator
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== CATEGORY TABS ===== -->
+  <nav class="categories-nav" id="categoriesNav" aria-label="Meme categories">
+    <div class="categories-inner">
+      <button class="cat-tab active" data-category="all" id="tab-all">🌐 All</button>
+      <button class="cat-tab" data-category="trending" id="tab-trending">🔥 Trending</button>
+      <button class="cat-tab" data-category="classic" id="tab-classic">👑 Classics</button>
+      <button class="cat-tab" data-category="reaction" id="tab-reaction">😂 Reactions</button>
+      <button class="cat-tab" data-category="animals" id="tab-animals">🐾 Animals</button>
+      <button class="cat-tab" data-category="multibox" id="tab-multibox">📦 Multi-Panel</button>
+    </div>
+  </nav>
+
+  <!-- ===== STATS BAR ===== -->
+  <div class="stats-bar">
+    <span id="memeCount" class="stats-count">Loading…</span>
+    <span class="stats-sep">·</span>
+    <span class="stats-label">imgflip templates</span>
+  </div>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content" id="mainContent">
+
+    <!-- Loading skeleton -->
+    <div class="loading-grid" id="loadingGrid">
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+      <div class="skeleton-card"></div>
+    </div>
+
+    <!-- Meme masonry grid -->
+    <div class="masonry-grid" id="memeGrid" role="list" aria-label="Meme templates"></div>
+
+    <!-- Empty state -->
+    <div class="empty-state" id="emptyState" hidden>
+      <div class="empty-icon">🤷</div>
+      <h2 class="empty-title">No memes found</h2>
+      <p class="empty-desc">Try a different search term or category.</p>
+      <button class="btn-reset" id="resetFilters">Show All Memes</button>
+    </div>
+
+  </main>
+
+  <!-- ===== TOAST NOTIFICATION ===== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">
+    <span>↑</span>
+  </button>
+
+  <!-- ===== MEME CREATOR MODAL ===== -->
+  <div class="modal-overlay" id="creatorOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="creatorTitle">
+    <div class="modal-panel" id="creatorPanel">
+
+      <div class="modal-header">
+        <h2 class="modal-title" id="creatorTitle">✏️ Meme Creator</h2>
+        <button class="modal-close" id="closeCreator" aria-label="Close meme creator">✕</button>
+      </div>
+
+      <div class="creator-body">
+
+        <!-- Left: controls -->
+        <div class="creator-controls">
+          <div class="control-group">
+            <label class="control-label" for="templateSearch">Choose Template</label>
+            <input type="text" id="templateSearch" class="control-input" placeholder="Search templates…" />
+            <div class="template-picker" id="templatePicker"></div>
+          </div>
+
+          <div class="text-boxes" id="textBoxes">
+            <!-- Dynamically inserted text inputs -->
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="fontSizeRange">Font Size</label>
+            <div class="range-row">
+              <input type="range" id="fontSizeRange" min="14" max="72" value="32" class="range-input" />
+              <span id="fontSizeVal" class="range-val">32px</span>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="textColorPicker">Text Color</label>
+            <div class="color-row">
+              <input type="color" id="textColorPicker" value="#ffffff" class="color-input" />
+              <div class="preset-colors">
+                <button class="preset-color active" data-color="#ffffff" style="background:#fff" title="White"></button>
+                <button class="preset-color" data-color="#000000" style="background:#000" title="Black"></button>
+                <button class="preset-color" data-color="#FFD700" style="background:#FFD700" title="Gold"></button>
+                <button class="preset-color" data-color="#FF4757" style="background:#FF4757" title="Red"></button>
+                <button class="preset-color" data-color="#2ED573" style="background:#2ED573" title="Green"></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label">Text Style</label>
+            <div class="style-toggles">
+              <button class="style-toggle active" id="toggleBold" title="Bold">B</button>
+              <button class="style-toggle" id="toggleOutline" title="Text outline">◻</button>
+              <button class="style-toggle" id="toggleShadow" title="Drop shadow">💧</button>
+            </div>
+          </div>
+
+          <button class="btn-download" id="downloadMeme">⬇️ Download Meme</button>
+        </div>
+
+        <!-- Right: canvas preview -->
+        <div class="creator-preview">
+          <div class="canvas-wrap">
+            <canvas id="memeCanvas"></canvas>
+            <div class="canvas-placeholder" id="canvasPlaceholder">
+              <span>👆</span>
+              <p>Select a template to start</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== MEME DETAIL MODAL ===== -->
+  <div class="modal-overlay" id="detailOverlay" hidden aria-modal="true" role="dialog" aria-labelledby="detailTitle">
+    <div class="modal-panel detail-panel" id="detailPanel">
+      <div class="modal-header">
+        <h2 class="modal-title" id="detailTitle">Meme Details</h2>
+        <button class="modal-close" id="closeDetail" aria-label="Close detail">✕</button>
+      </div>
+      <div class="detail-body">
+        <div class="detail-image-wrap">
+          <img id="detailImg" src="" alt="" class="detail-img" />
+        </div>
+        <div class="detail-info">
+          <h3 id="detailName" class="detail-name"></h3>
+          <div class="detail-meta">
+            <span class="meta-tag" id="detailCaptions"></span>
+            <span class="meta-tag" id="detailBoxes"></span>
+            <span class="meta-tag" id="detailDimensions"></span>
+          </div>
+          <div class="detail-actions">
+            <button class="detail-btn btn-share" id="detailShare">🔗 Share Link</button>
+            <button class="detail-btn btn-create" id="detailCreate">✏️ Create Meme</button>
+          </div>
+          <div class="detail-url-wrap">
+            <input type="text" id="detailUrl" class="detail-url-input" readonly />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
